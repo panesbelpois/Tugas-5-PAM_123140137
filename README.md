@@ -62,7 +62,3 @@ Aplikasi menggunakan bottom navigation untuk berpindah antara tiga tab utama: No
      ```
      .\gradlew.bat :composeApp:assembleDebug
      ```
-
-## Penutup
-
-Terima kasih telah membaca README ini. Aplikasi Notes App ini merupakan hasil dari tugas praktikum pengembangan aplikasi mobile. Jika ada pertanyaan atau saran, silakan hubungi pengembang.
