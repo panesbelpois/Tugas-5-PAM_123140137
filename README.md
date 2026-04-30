@@ -104,8 +104,7 @@ graph TD
 > [!IMPORTANT]
 > **Tambahkan link video demo Anda di bawah ini!**
 > Anda bisa merekam layar HP/Emulator Anda selama 30 detik saat menjalankan aplikasi, lalu mengunggahnya ke YouTube atau Google Drive, dan menempelkan link-nya di sini:
-> 
-> **[LINK VIDEO DEMO ANDA DI SINI]**
+> [Tonton Video Demo di Google Drive](Masukkan_Link_Drive_Anda_Di_Sini)
 
 ## Cara Menjalankan Project
 
