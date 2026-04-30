@@ -9,6 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -26,7 +27,7 @@ import org.example.project.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen() {
+fun ProfileScreen(onOpenDrawer: () -> Unit) {
     val totalNotes = sampleNotes.size
     val favoriteNotes = sampleNotes.count { it.isFavorite }
 
@@ -40,6 +41,11 @@ fun ProfileScreen() {
                         fontWeight = FontWeight.Bold,
                         color = TextDark
                     )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onOpenDrawer) {
+                        Icon(Icons.Default.Menu, contentDescription = "Buka Menu", tint = TextDark)
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = RoseSurface)
             )

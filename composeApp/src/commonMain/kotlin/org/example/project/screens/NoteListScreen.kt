@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -30,15 +31,15 @@ import androidx.compose.ui.unit.sp
 import org.example.project.model.Note
 import org.example.project.model.sampleNotes
 import org.example.project.ui.theme.*
+import org.example.project.components.NoteCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoteListScreen(
     onNoteClick: (Int) -> Unit,
-    onAddClick: () -> Unit
+    onAddClick: () -> Unit,
+    onOpenDrawer: () -> Unit
 ) {
-    var notes by remember { mutableStateOf(sampleNotes) }
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -51,10 +52,15 @@ fun NoteListScreen(
                             color = TextDark
                         )
                         Text(
-                            text = "${notes.size} catatan",
+                            text = "${sampleNotes.size} catatan",
                             style = MaterialTheme.typography.labelMedium,
                             color = TextMedium
                         )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onOpenDrawer) {
+                        Icon(Icons.Default.Menu, contentDescription = "Buka Menu", tint = TextDark)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -87,7 +93,7 @@ fun NoteListScreen(
             verticalItemSpacing = 10.dp,
             modifier = Modifier.fillMaxSize()
         ) {
-            itemsIndexed(notes) { index, note ->
+            itemsIndexed(sampleNotes) { index, note ->
                 AnimatedVisibility(
                     visible = true,
                     enter = fadeIn(tween(300, delayMillis = index * 50)) +
@@ -97,73 +103,14 @@ fun NoteListScreen(
                         note = note,
                         onClick = { onNoteClick(note.id) },
                         onFavoriteToggle = {
-                            notes = notes.map {
-                                if (it.id == note.id) it.copy(isFavorite = !it.isFavorite) else it
+                            val targetIndex = sampleNotes.indexOfFirst { it.id == note.id }
+                            if (targetIndex != -1) {
+                                sampleNotes[targetIndex] = sampleNotes[targetIndex].copy(isFavorite = !sampleNotes[targetIndex].isFavorite)
                             }
                         }
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun NoteCard(
-    note: Note,
-    onClick: () -> Unit,
-    onFavoriteToggle: () -> Unit
-) {
-    val bgColor = Color(note.color.hex)
-
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = bgColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
-            ) {
-                Text(
-                    text = note.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = TextDark,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                IconButton(
-                    onClick = onFavoriteToggle,
-                    modifier = Modifier.size(28.dp)
-                ) {
-                    Icon(
-                        imageVector = if (note.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = "Favorit",
-                        tint = PinkDeep,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-            }
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = note.content,
-                style = MaterialTheme.typography.bodySmall,
-                color = TextMedium,
-                maxLines = 5,
-                overflow = TextOverflow.Ellipsis,
-                lineHeight = 18.sp
-            )
         }
     }
 }

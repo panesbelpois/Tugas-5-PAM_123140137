@@ -4,10 +4,14 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavType
@@ -26,6 +30,9 @@ fun AppNavigation() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+
     // Only show bottom bar on main tabs
     val showBottomBar = currentRoute in listOf(
         Screen.NoteList.route,
@@ -33,8 +40,53 @@ fun AppNavigation() {
         Screen.Profile.route
     )
 
-    Scaffold(
-        bottomBar = {
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet(
+                drawerContainerColor = RoseSurface
+            ) {
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    "Menu Aplikasi",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = TextDark
+                )
+                HorizontalDivider()
+                Spacer(Modifier.height(8.dp))
+                BottomNavItem.items.forEach { item ->
+                    NavigationDrawerItem(
+                        label = { Text(item.label) },
+                        selected = currentRoute == item.screen.route,
+                        onClick = {
+                            scope.launch { drawerState.close() }
+                            navController.navigate(item.screen.route) {
+                                popUpTo(navController.graph.startDestinationId) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(item.icon, contentDescription = null) },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                        colors = NavigationDrawerItemDefaults.colors(
+                            selectedContainerColor = PinkMedium,
+                            unselectedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                            selectedTextColor = PinkDeep,
+                            selectedIconColor = PinkDeep,
+                            unselectedTextColor = TextDark,
+                            unselectedIconColor = TextDark
+                        )
+                    )
+                }
+            }
+        }
+    ) {
+        Scaffold(
+            bottomBar = {
             if (showBottomBar) {
                 NavigationBar(
                     containerColor = NeutralCard,
@@ -116,7 +168,8 @@ fun AppNavigation() {
                     },
                     onAddClick = {
                         navController.navigate(Screen.AddNote.route)
-                    }
+                    },
+                    onOpenDrawer = { scope.launch { drawerState.open() } }
                 )
             }
 
@@ -124,12 +177,15 @@ fun AppNavigation() {
                 FavoritesScreen(
                     onNoteClick = { noteId ->
                         navController.navigate(Screen.NoteDetail.createRoute(noteId))
-                    }
+                    },
+                    onOpenDrawer = { scope.launch { drawerState.open() } }
                 )
             }
 
             composable(Screen.Profile.route) {
-                ProfileScreen()
+                ProfileScreen(
+                    onOpenDrawer = { scope.launch { drawerState.open() } }
+                )
             }
 
             // ─── Detail Screen (with Int argument) ────────────────────────
@@ -170,5 +226,6 @@ fun AppNavigation() {
                 )
             }
         }
+    }
     }
 }

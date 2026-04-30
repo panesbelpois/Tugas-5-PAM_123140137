@@ -61,7 +61,17 @@ fun EditNoteScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { onBack() },
+                onClick = {
+                    val index = sampleNotes.indexOfFirst { it.id == noteId }
+                    if (index != -1) {
+                        sampleNotes[index] = sampleNotes[index].copy(
+                            title = title,
+                            content = content,
+                            color = selectedColor
+                        )
+                    }
+                    onBack()
+                },
                 containerColor = PinkDeep,
                 contentColor = NeutralWhite,
                 shape = CircleShape,

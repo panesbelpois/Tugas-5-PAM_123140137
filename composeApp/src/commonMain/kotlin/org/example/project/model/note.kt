@@ -1,5 +1,7 @@
 package org.example.project.model
 
+import androidx.compose.runtime.mutableStateListOf
+
 data class Note(
     val id: Int,
     val title: String,
@@ -17,7 +19,7 @@ enum class NoteColor(val hex: Long) {
 }
 
 // Sample data
-val sampleNotes = listOf(
+val sampleNotes = mutableStateListOf(
     Note(1, "Belajar Compose", "Hari ini belajar tentang State Management dan recomposition di Jetpack Compose Multiplatform.", isFavorite = true, color = NoteColor.PINK),
     Note(2, "Resep Kue", "Tepung 200gr, gula 150gr, telur 3 butir, mentega 100gr. Aduk rata lalu panggang 180°C selama 30 menit.", isFavorite = false, color = NoteColor.PEACH),
     Note(3, "Tugas Kuliah", "1. Navigasi antar layar\n2. Bottom Navigation\n3. Passing arguments\n4. Back navigation", isFavorite = true, color = NoteColor.LAVENDER),

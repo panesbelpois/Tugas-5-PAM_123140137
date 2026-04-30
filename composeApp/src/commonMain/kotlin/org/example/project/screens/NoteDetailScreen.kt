@@ -32,7 +32,6 @@ fun NoteDetailScreen(
     onEditClick: (Int) -> Unit
 ) {
     val note = sampleNotes.find { it.id == noteId }
-    var isFavorite by remember { mutableStateOf(note?.isFavorite ?: false) }
 
     if (note == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -53,9 +52,14 @@ fun NoteDetailScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { isFavorite = !isFavorite }) {
+                    IconButton(onClick = {
+                        val index = sampleNotes.indexOfFirst { it.id == noteId }
+                        if (index != -1) {
+                            sampleNotes[index] = sampleNotes[index].copy(isFavorite = !sampleNotes[index].isFavorite)
+                        }
+                    }) {
                         Icon(
-                            if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                            if (note.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                             contentDescription = "Favorit",
                             tint = PinkDeep
                         )
@@ -191,7 +195,7 @@ fun NoteDetailScreen(
                     // Favorite status badge
                     Surface(
                         shape = RoundedCornerShape(10.dp),
-                        color = if (isFavorite) Color(0xFFFCE4EC) else LavenderLight,
+                        color = if (note.isFavorite) Color(0xFFFCE4EC) else LavenderLight,
                         modifier = Modifier.weight(1f)
                     ) {
                         Column(
@@ -200,10 +204,10 @@ fun NoteDetailScreen(
                         ) {
                             Text("Status", style = MaterialTheme.typography.labelSmall, color = TextLight)
                             Text(
-                                if (isFavorite) "Favorit" else "Normal",
+                                if (note.isFavorite) "Favorit" else "Normal",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = if (isFavorite) PinkDeep else LavenderSecondary
+                                color = if (note.isFavorite) PinkDeep else LavenderSecondary
                             )
                         }
                     }

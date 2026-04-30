@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,7 +21,10 @@ import org.example.project.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FavoritesScreen(onNoteClick: (Int) -> Unit) {
+fun FavoritesScreen(
+    onNoteClick: (Int) -> Unit,
+    onOpenDrawer: () -> Unit
+) {
     val favoriteNotes = sampleNotes.filter { it.isFavorite }
 
     Scaffold(
@@ -39,6 +43,11 @@ fun FavoritesScreen(onNoteClick: (Int) -> Unit) {
                             style = MaterialTheme.typography.labelMedium,
                             color = TextMedium
                         )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onOpenDrawer) {
+                        Icon(Icons.Default.Menu, contentDescription = "Buka Menu", tint = TextDark)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = RoseSurface)

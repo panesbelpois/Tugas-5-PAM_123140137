@@ -20,7 +20,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.example.project.model.Note
 import org.example.project.model.NoteColor
+import org.example.project.model.sampleNotes
 import org.example.project.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,7 +55,11 @@ fun AddNoteScreen(onBack: () -> Unit) {
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { onBack() },
+                onClick = {
+                    val newId = (sampleNotes.maxOfOrNull { it.id } ?: 0) + 1
+                    sampleNotes.add(Note(newId, title, content, isFavorite, selectedColor))
+                    onBack()
+                },
                 containerColor = PinkDeep,
                 contentColor = NeutralWhite,
                 shape = CircleShape,
