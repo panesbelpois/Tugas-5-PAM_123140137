@@ -99,12 +99,9 @@ graph TD
     I -.->|popBackStack| H
 ```
 
-## Video Demo (30 Detik)
+## Video Demo 
 
-> [!IMPORTANT]
-> **Tambahkan link video demo Anda di bawah ini!**
-> Anda bisa merekam layar HP/Emulator Anda selama 30 detik saat menjalankan aplikasi, lalu mengunggahnya ke YouTube atau Google Drive, dan menempelkan link-nya di sini:
-> [Tonton Video Demo di Google Drive](Masukkan_Link_Drive_Anda_Di_Sini)
+> Video demo terkait aplikasi dapat dilihat pada tautan berikut: [Link Video](https://drive.google.com/file/d/1GlbaDXgXBwQDACgrdyn_zDLEpuKmw8iO/view?usp=drivesdk)
 
 ## Cara Menjalankan Project
 
